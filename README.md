@@ -4,18 +4,6 @@
 timeline, crop and transform it on canvas, add styled text overlays and music, then export the
 finished edit as one video — all powered by a Node.js backend that drives ffmpeg.
 
-!\[Next.js 16](https://img.shields.io/badge/Next.js-16-black)
-!\[React 19](https://img.shields.io/badge/React-19-blue)
-!\[TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
-!\[ffmpeg](https://img.shields.io/badge/export-ffmpeg-green)
-!\[License](https://img.shields.io/badge/license-MIT-orange)
-
-
-
-
-
-
-
 
 
 ## What you can do with it
