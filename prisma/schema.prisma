@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Saved edit templates for batch curation workflows
+model Preset {
+  id        String   @id @default(cuid())
+  name      String
+  settings  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# env files — never commit your local .env
+.env
+.env.*
+!.env.example
+
+# your local media & renders (personal files — stay on your machine only)
+storage/
+
+# local SQLite database (recreated with `npm run db:push`)
+db/*.db
+db/*.db-journal
+
+# logs
+*.log
+dev.log
+server.log
+npm-debug.log*
+
+# typescript
+*.tsbuildinfo
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# vercel
+.vercel
+
+# sandbox / packaging artifacts
+.pkg/
+.zscripts/
+tool-results/
