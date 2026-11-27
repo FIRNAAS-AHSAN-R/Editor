@@ -119,20 +119,146 @@ own track types.
 ## Project structure
 
 ```
-src/app/                  Next.js pages + API route handlers
-  api/videos, /audios     upload, ffprobe metadata, thumbnails, file serving
-  api/render              queued ffmpeg timeline render
-  api/library, /presets   asset library + saved edit templates (Prisma)
-src/components/nle/       Editor UI — MediaPool, TimelinePanel, PreviewMonitor,
-                          Inspector, ColorPicker, EditorApp
-src/lib/nle/              Client engine — canvas compositor (engine.ts), Zustand
-                          stores, text renderer, font loader, types
-src/lib/video/            Server side — ffprobe wrapper, ffmpeg command builders,
-                          crop math, ASS subtitle generator, render jobs, storage
-prisma/schema.prisma      SQLite schema (assets, presets)
-public/fonts/             29 bundled fonts (used by BOTH preview and export)
-storage/                  Created at runtime: uploaded media, thumbnails, renders
-db/                       SQLite database file (created by `npm run db:push`)
+video-editor/
+│
+├── prisma/
+│   └── schema.prisma
+│
+├── db/
+│   └── .gitkeep
+│
+├── public/
+│   └── fonts/
+│       ├── font-01.ttf
+│       ├── font-02.ttf
+│       └── ... (29 bundled fonts)
+│
+├── storage/                      # Runtime-generated files (gitignored)
+│   ├── uploads/
+│   │   ├── videos/
+│   │   └── audios/
+│   ├── thumbnails/
+│   ├── renders/
+│   └── temp/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   │
+│   │   ├── editor/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── api/
+│   │       │
+│   │       ├── videos/
+│   │       │   ├── upload/
+│   │       │   │   └── route.ts
+│   │       │   └── [id]/
+│   │       │       ├── route.ts
+│   │       │       ├── metadata/
+│   │       │       │   └── route.ts
+│   │       │       ├── thumbnail/
+│   │       │       │   └── route.ts
+│   │       │       └── file/
+│   │       │           └── route.ts
+│   │       │
+│   │       ├── audios/
+│   │       │   ├── upload/
+│   │       │   │   └── route.ts
+│   │       │   └── [id]/
+│   │       │       ├── route.ts
+│   │       │       ├── metadata/
+│   │       │       │   └── route.ts
+│   │       │       └── file/
+│   │       │           └── route.ts
+│   │       │
+│   │       ├── render/
+│   │       │   ├── route.ts
+│   │       │   └── [jobId]/
+│   │       │       └── route.ts
+│   │       │
+│   │       ├── library/
+│   │       │   ├── route.ts
+│   │       │   └── [assetId]/
+│   │       │       └── route.ts
+│   │       │
+│   │       └── presets/
+│   │           ├── route.ts
+│   │           └── [presetId]/
+│   │               └── route.ts
+│   │
+│   ├── components/
+│   │   ├── nle/
+│   │   │   ├── EditorApp.tsx
+│   │   │   ├── MediaPool.tsx
+│   │   │   ├── TimelinePanel.tsx
+│   │   │   ├── PreviewMonitor.tsx
+│   │   │   ├── Inspector.tsx
+│   │   │   ├── ColorPicker.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   └── ui/                   # Reusable UI components
+│   │
+│   ├── lib/
+│   │   │
+│   │   ├── nle/                  # Client-side editing engine
+│   │   │   ├── engine/
+│   │   │   │   ├── engine.ts
+│   │   │   │   ├── compositor.ts
+│   │   │   │   └── preview.ts
+│   │   │   │
+│   │   │   ├── stores/
+│   │   │   │   ├── editor-store.ts
+│   │   │   │   ├── timeline-store.ts
+│   │   │   │   └── media-store.ts
+│   │   │   │
+│   │   │   ├── renderers/
+│   │   │   │   └── text-renderer.ts
+│   │   │   │
+│   │   │   ├── fonts/
+│   │   │   │   └── font-loader.ts
+│   │   │   │
+│   │   │   └── types/
+│   │   │       └── index.ts
+│   │   │
+│   │   ├── video/                # Server-side video processing
+│   │   │   ├── ffmpeg/
+│   │   │   │   ├── commands.ts
+│   │   │   │   ├── probe.ts
+│   │   │   │   └── renderer.ts
+│   │   │   │
+│   │   │   ├── subtitles/
+│   │   │   │   └── ass-generator.ts
+│   │   │   │
+│   │   │   ├── jobs/
+│   │   │   │   └── render-jobs.ts
+│   │   │   │
+│   │   │   ├── storage/
+│   │   │   │   └── file-storage.ts
+│   │   │   │
+│   │   │   └── utils/
+│   │   │       └── crop-math.ts
+│   │   │
+│   │   ├── prisma.ts
+│   │   └── utils.ts
+│   │
+│   └── types/
+│       ├── media.ts
+│       ├── timeline.ts
+│       ├── render.ts
+│       └── preset.ts
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+├── postcss.config.mjs
+└── README.md
 ```
 
 ## Troubleshooting
